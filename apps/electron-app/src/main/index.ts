@@ -1,6 +1,6 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
-import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { electronApp, is, optimizer } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 
 function createWindow(): void {
@@ -32,7 +32,8 @@ function createWindow(): void {
     mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {
     // 加载web仓库的构建产物
-    mainWindow.loadFile(join(__dirname, '../../../web/dist/index.html'))
+    mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
+    mainWindow.webContents.openDevTools()
     console.log(__dirname)
   }
 }

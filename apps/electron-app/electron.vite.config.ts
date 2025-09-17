@@ -8,6 +8,7 @@ export default defineConfig({
     plugins: [
       externalizeDepsPlugin(),
       viteStaticCopy({
+        // 将web包的产物复制到out/renderer
         targets: [
           {
             src: '../web/dist/*',
@@ -17,26 +18,4 @@ export default defineConfig({
       })
     ]
   }
-  // renderer: {
-  //   plugins: [
-  //     viteStaticCopy({
-  //       targets: [
-  //         {
-  //           src: '../web/dist/*',
-  //           dest: './out/renderer'
-  //         }
-  //       ]
-  //     })
-  //   ]
-  //   // build: {
-  //   //   rollupOptions: {
-  //   //     input: resolve('../web/dist/index.html')
-  //   //   }
-  //   // },
-  //   // resolve: {
-  //   //   // alias: {
-  //   //   //   '@': resolve('../web/src')
-  //   //   // }
-  //   // }
-  // }
 })
