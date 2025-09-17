@@ -2,10 +2,13 @@
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
   "tasks": {
+    "electron-app#build:win": {
+      "dependsOn": ["web#build"]
+    },
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**","out/**"]
+      "outputs": ["dist/**", "out/**"]
     },
     "lint": {
       "dependsOn": ["^lint"]
