@@ -1,8 +1,9 @@
 import { defineConfig, externalizeDepsPlugin } from 'electron-vite'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
+
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()]
+    plugins: [externalizeDepsPlugin()],
   },
   preload: {
     plugins: [
@@ -12,10 +13,10 @@ export default defineConfig({
         targets: [
           {
             src: '../web/dist/*',
-            dest: '../renderer'
-          }
-        ]
-      })
-    ]
-  }
+            dest: '../renderer',
+          },
+        ],
+      }),
+    ],
+  },
 })
