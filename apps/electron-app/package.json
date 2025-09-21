@@ -20,20 +20,18 @@
     "build:linux": "npm run build && electron-builder --linux"
   },
   "dependencies": {
-    "@electron-toolkit/preload": "^3.0.2",
-    "@electron-toolkit/utils": "^4.0.0"
+    "@electron-toolkit/preload": "catalog:",
+    "@electron-toolkit/utils": "catalog:"
   },
   "devDependencies": {
-    "@electron-toolkit/eslint-config-prettier": "3.0.0",
-    "@electron-toolkit/eslint-config-ts": "^3.0.0",
-    "@electron-toolkit/tsconfig": "^1.0.1",
-    "@types/node": "^22.16.5",
-    "electron": "^37.2.3",
-    "electron-builder": "^25.1.8",
-    "electron-vite": "^4.0.0",
-    "eslint": "^9.31.0",
-    "typescript": "^5.8.3",
-    "vite": "^7.0.5",
-    "vite-plugin-static-copy": "^3.1.2"
+    "@electron-toolkit/tsconfig": "catalog:",
+    "@types/node": "catalog:",
+    "electron": "catalog:",
+    "electron-builder": "catalog:",
+    "electron-vite": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-static-copy": "catalog:"
   }
 }
