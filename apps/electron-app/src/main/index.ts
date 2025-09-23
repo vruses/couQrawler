@@ -1,8 +1,11 @@
-import { join } from 'node:path'
+import { fork } from 'node:child_process'
+import path, { join } from 'node:path'
+import process, { env } from 'node:process'
 import { electronApp, is, optimizer } from '@electron-toolkit/utils'
-import { app, BrowserWindow, ipcMain, shell } from 'electron'
+import { app, BrowserWindow, shell } from 'electron'
 import icon from '../../resources/icon.png?asset'
 
+let serverProcess: any
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
@@ -28,14 +31,28 @@ function createWindow(): void {
 
   // HMR for renderer base on electron-vite cli.
   // Load the remote URL for development or the local html file for production.
-  if (is.dev && process.env.ELECTRON_RENDERER_URL) {
-    mainWindow.loadURL(process.env.ELECTRON_RENDERER_URL)
+  // if (is.dev && process.env.ELECTRON_RENDERER_URL) {
+  if (is.dev) {
+    mainWindow.loadURL(import.meta.env.MAIN_VITE_RENDERER_URL)
+    mainWindow.webContents.openDevTools()
   }
   else {
-    // 加载web仓库的构建产物
-    mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
-    mainWindow.webContents.openDevTools()
-    console.log(__dirname)
+    // 启动本地服务，相对于打包后app.asar/out/main目录
+    serverProcess = fork(path.resolve(__dirname, '../renderer/', import.meta.env.MAIN_VITE_RESOURCE_ENTRY), [], {
+      env: {
+        ...env,
+        // 自定义服务端口
+        PORT: '7001',
+      },
+    })
+
+    serverProcess.on('error', (err) => {
+      console.error('Server 启动失败:', err)
+    })
+    setTimeout(() => {
+      mainWindow.loadURL(import.meta.env.MAIN_VITE_RENDERER_URL)
+      mainWindow.webContents.openDevTools()
+    }, 1000)
   }
 }
 
@@ -53,9 +70,6 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  // IPC test
-  ipcMain.on('ping', () => console.log('pong'))
-
   createWindow()
 
   app.on('activate', () => {
@@ -71,6 +85,8 @@ app.whenReady().then(() => {
 // explicitly with Cmd + Q.
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
+    if (serverProcess)
+      serverProcess.kill()
     app.quit()
   }
 })
